@@ -1,69 +1,31 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import Terminal from "../components/Terminal";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={{ padding: '40px 20px', fontFamily: 'monospace' }}>
+      <p style={{ marginBottom: '20px', fontSize: '1.2rem' }}>C:\NovaLabs&gt; whoami</p>
+      
+      <h1 style={{ fontSize: '3rem', margin: '0 0 20px 0', lineHeight: '1.2' }}>
+        <div style={{ marginBottom: '10px' }}><span className="accent">01</span> <span className="accent">&lt;</span>Hello, I'm NovaLabs Tech<span className="accent">&gt;</span></div>
+        <div><span className="accent">02</span> <span className="accent">&lt;</span>I build websites and apps.<span className="accent">&gt;</span></div>
+      </h1>
+      
+      <p style={{ marginBottom: '30px', fontFamily: 'sans-serif' }}>
+        I'm an independent developer who enjoys turning complex ideas into simple, useful digital products. From websites to applications, I focus on thoughtful design, functionality, and details that matter.
+      </p>
+      
+      <Link href="/projects" style={{
+        display: 'inline-block',
+        padding: '10px 20px',
+        border: '1px solid var(--accent-color)',
+        color: 'var(--accent-color)',
+        textDecoration: 'none',
+        fontWeight: 'bold'
+      }}>
+        &gt; view projects
+      </Link>
+      <Terminal />
     </div>
   );
 }
