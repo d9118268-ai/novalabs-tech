@@ -12,8 +12,14 @@ export default function ProjectsPage() {
           const CardContent = (
             <div className="project-card">
               <div className="project-card-image">
-                {project.image ? (
-                  <Image src={project.image} alt={project.name} fill style={{ objectFit: "cover" }} />
+                  {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    style={{ objectFit: "cover", objectPosition: "top" }}
+                  />
                 ) : (
                   <div style={{ fontFamily: "var(--font-mono)" }}>
                     &gt; {project.name.toLowerCase()}
