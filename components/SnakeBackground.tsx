@@ -17,6 +17,13 @@ export default function SnakeBackground() {
     let W = 0, H = 0, COUNT = 0, GIRTH = 0;
     let spine: Point[] = [];
     let heading = 0, time = 0, last = 0, frame = 0;
+    const mouse = { x: 0, y: 0, moved: -Infinity };
+
+    const follow = (e: PointerEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.moved = performance.now();
+    };
 
     const reset = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -43,13 +50,18 @@ export default function SnakeBackground() {
       const head = spine[0];
       let turn = Math.sin(time * 0.45) * 0.5 + Math.sin(time * 0.21 + 2) * 0.4;
       const margin = Math.min(W, H) * 0.22;
-      if (head.x < margin || head.x > W - margin || head.y < margin || head.y > H - margin) {
+      // Chase the mouse (or finger) for 4 seconds after it last moved
+      const chasing = performance.now() - mouse.moved < 4000;
+      if (chasing) {
+        const want = Math.atan2(mouse.y - head.y, mouse.x - head.x);
+        turn = Math.atan2(Math.sin(want - heading), Math.cos(want - heading)) * 2.5;
+      } else if (head.x < margin || head.x > W - margin || head.y < margin || head.y > H - margin) {
         const want = Math.atan2(H / 2 - head.y, W / 2 - head.x);
         turn = Math.atan2(Math.sin(want - heading), Math.cos(want - heading)) * 1.1;
       }
       heading += turn * dt;
       const a = heading + Math.sin(time * 2.6) * 0.55; // the slither
-      const speed = 70;
+      const speed = chasing ? 140 : 70;
       head.x += Math.cos(a) * speed * dt;
       head.y += Math.sin(a) * speed * dt;
       for (let i = 1; i < spine.length; i++) {
@@ -228,9 +240,15 @@ export default function SnakeBackground() {
     resize();
     if (!still) frame = requestAnimationFrame(loop);
     window.addEventListener('resize', resize);
+    if (!still) {
+      window.addEventListener('pointermove', follow);
+      window.addEventListener('pointerdown', follow);
+    }
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', follow);
+      window.removeEventListener('pointerdown', follow);
     };
   }, []);
 
